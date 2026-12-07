@@ -22,17 +22,23 @@
 </head>
 <body>
 <iframe id="app" title="カチナビ マイページ"
-  src="https://script.google.com/macros/s/AKfycbyAJVChhpqMGoe0Yt9ztIBeKPEMIip62p-UydathoKsH5nNGihYray2ClheOYBhLvQ4wg/exec"
   allow="fullscreen; clipboard-write"></iframe>
 <div id="fallback">
   <div class="card">
     読み込みに時間がかかっています。<br>
     通信環境を確認するか、下のボタンから直接開いてください。
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbyAJVChhpqMGoe0Yt9ztIBeKPEMIip62p-UydathoKsH5nNGihYray2ClheOYBhLvQ4wg/exec">カチナビ マイページを開く</a>
+    <a class="btn" id="fallbackLink" href="https://script.google.com/macros/s/AKfycbyAJVChhpqMGoe0Yt9ztIBeKPEMIip62p-UydathoKsH5nNGihYray2ClheOYBhLvQ4wg/exec">カチナビ マイページを開く</a>
   </div>
 </div>
 <script>
-  // 15秒たってもアプリ側の読み込みが始まらなければ、直接リンクの案内を出す
+  var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyAJVChhpqMGoe0Yt9ztIBeKPEMIip62p-UydathoKsH5nNGihYray2ClheOYBhLvQ4wg/exec';
+  var checkin = '';
+  try {
+    checkin = new URLSearchParams(window.location.search).get('checkin') || '';
+  } catch (e) { }
+  var appUrl = EXEC_URL + (checkin ? '?checkin=' + encodeURIComponent(checkin) : '');
+  document.getElementById('app').src = appUrl;
+  document.getElementById('fallbackLink').href = appUrl;
   var loaded = false;
   document.getElementById('app').addEventListener('load', function () { loaded = true; });
   setTimeout(function () {
